@@ -13,11 +13,104 @@ body {
     background-attachment: fixed;
 }
 
+body {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.button-box {
+    background-color: rgba(143, 151, 208, 0.724);
+    border: 3px solid rgb(138, 89, 136);
+    border-radius: 20px;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    width: 220px;
+    text-align: center;
+
+    box-shadow: 5px 10px 15px rgba(0, 0, 0, 0.3);
+}
+
+#changeButton {
+    background: rgb(236, 162, 233);
+    border: 3px solid rgb(112, 50, 110);
+    border-radius: 20px;
+    box-shadow: 5px 10px 10px rgb(10, 15, 9);
+    padding: 12px;
+    width: 180px;
+    transition: transform 0.2s ease;
+}
+
+#changeButton:hover {
+    transform: scale(1.1);
+}
+
+#title-button {
+    background: rgb(193, 225, 243);
+    border: 3px solid rgb(64, 76, 105);
+    border-radius: 20px;
+    box-shadow: 5px 10px 10px rgb(10, 15, 9);
+    padding: 12px;
+    width: 180px;
+    transition: transform 0.2s ease;
+}
+
+#title-button:hover {
+    transform: scale(1.1);
+}
+
+
+#elements-button {
+    background: rgb(157, 137, 201);
+    border: 3px solid rgb(56, 45, 80);
+    border-radius: 20px;
+    box-shadow: 5px 10px 10px rgb(10, 15, 9);
+    padding: 12px;
+    width: 180px;
+    transition: transform 0.2s ease;
+}
+
+#elements-button:hover {
+    transform: scale(1.1);
+}
+
+
+#title-output {
+    font-family: arial;
+    font-size: 12px;
+    color: rgb(54, 20, 99);
+    text-align: center;
+}
+
+#environment-output {
+    font-family: arial;
+    font-size: 12px;
+    color: rgb(54, 20, 99);
+    text-align: center;
+}
+
 #butterflies {
     width: 100px;
     position: absolute;
     top: 60px;
     right: 46%;
+    animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
 }
 
 .top p {
@@ -26,7 +119,7 @@ body {
     right: 43%;
     text-align: center;
     font-size: 25px;
-    font-family: sans-serif;
+    font-family: arial;
     color: rgb(54, 20, 99);
 }
 
@@ -44,7 +137,7 @@ body {
     width: 340px;
     text-align: center;
     font-size: 25px;
-    font-family: sans-serif;
+    font-family: arial;
     color: rgb(54, 20, 99);
 }
 
@@ -62,7 +155,7 @@ body {
     width: 400px;
     text-align: center;
     font-size: 25px;
-    font-family: sans-serif;
+    font-family: arial;
     color: rgb(54, 20, 99);
 }
 
@@ -71,13 +164,15 @@ body {
   position: absolute;
   left: 95px;
   top: -20px;
-  background: rgb(212, 176, 226);
-  border: 2px solid black;
+  background: rgb(157, 137, 201);
+  border: 2px solid rgb(56, 45, 80);
   border-radius: 20px;
   padding: 12px;
   width: 180px;
   z-index: 3;
   pointer-events: none;
+  font-family: arial;
+  text-align: center;
 }
 
 #remark {
@@ -86,12 +181,14 @@ body {
   left: 95px;
   top: -20px;
   background: rgb(193, 225, 243);
-  border: 2px solid black;
+  border: 2px solid rgb(64, 76, 105);
   border-radius: 20px;
   padding: 12px;
   width: 180px;
   z-index: 3;
   pointer-events: none;
+  font-family: arial;
+  text-align: center;
 }
 
 #sigh {
@@ -99,22 +196,21 @@ body {
   position: absolute;
   left: 95px;
   top: -20px;
-  background: rgb(255, 160, 228);
-  border: 2px solid black;
+  background: rgb(236, 162, 233);
+  border: 3px solid rgb(112, 50, 110);
   border-radius: 20px;
   padding: 12px;
   width: 180px;
   z-index: 3;
   pointer-events: none;
+  font-family: arial;
+  text-align: center;
 }
 
-
-
-button {
-    margin: 10px;
-    width: 200px;
-    height: 50px;
+.box-title {
+    font-family: arial;
 }
+
 
 p {
     position: center;
@@ -122,6 +218,18 @@ p {
     width: 400px;
     text-align: center;
     font-size: 40px;
-    font-family: sans-serif;
+    font-family: arial;
     color: rgb(54, 20, 99);
+}
+
+#rd,
+#ts,
+#butterflies {
+    transition: transform 0.3s ease;
+}
+
+#rd:hover,
+#ts:hover,
+#butterflies:hover {
+    transform: scale(1.1);
 }

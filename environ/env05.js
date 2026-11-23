@@ -1,8 +1,19 @@
 const buttonElement = document.getElementById('changeButton');
 
+const backgrounds = [
+    'backrooms.jpg',
+    'gravityfalls.png',
+    '9fe73002a8798b12e5468c84274ef7a4.jpg'
+];
+
+let currentBackground = 0;
+
 buttonElement.addEventListener('click', function () {
-    document.body.style.backgroundImage = "url('backrooms.jpg')";
+    document.body.style.backgroundImage ="url('" + backgrounds[currentBackground] + "')";
+
+    currentBackground = (currentBackground + 1) % backgrounds.length;
 });
+
 
 let environmentTitle = "Everfree Forest"
 let environmentElements = ["Butterflies", "Rainbow Dash", "Twilight Sparkle"]
@@ -10,21 +21,29 @@ let environmentElements = ["Butterflies", "Rainbow Dash", "Twilight Sparkle"]
 let following = false;
 
 $("#title-button").click( function(){
-     $("#environment-output").html(
-        "<h2>" + environmentTitle + "</h2>"
-    );
+    if ($("#environment-output").html() === "") {
+        $("#environment-output").html(
+            "<h2>" + environmentTitle + "</h2>"
+        );
+    } else {
+        $("#environment-output").html("");
+    }
 });
 
 $("#elements-button").click( function(){
-    let output = "<ul>";
+    if ($("#environment-output").html() === "") {
+        let output = "<ul>";
 
-    environmentElements.forEach(function(element) {
-        output += "<li>" + element + "</li>";
-    });
+        environmentElements.forEach(function(element) {
+            output += "<li>" + element + "</li>";
+        });
 
-    output += "</ul>";
+        output += "</ul>";
 
-    $("#environment-output").html(output);
+        $("#environment-output").html(output);
+    } else {
+        $("#environment-output").html("");
+    }
 });
 
 function change(){
